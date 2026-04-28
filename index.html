@@ -1,0 +1,339 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+    <title>دليل الحي اليمني الذكي</title>
+    <!-- Font Awesome 6 (أيقونات مجانية) -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+        body {
+            background-color: #f0f4f8;
+            padding: 20px 16px 40px;
+            color: #1e293b;
+        }
+        .app-container {
+            max-width: 600px;
+            margin: 0 auto;
+        }
+        .header {
+            text-align: center;
+            margin-bottom: 24px;
+        }
+        .header h1 {
+            font-size: 26px;
+            background: linear-gradient(135deg, #0f3b5f, #1e6f9f);
+            display: inline-block;
+            padding: 8px 20px;
+            border-radius: 60px;
+            color: white;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+        }
+        .yemen-flag {
+            font-size: 24px;
+            margin-top: 8px;
+            display: inline-block;
+            background: #fff;
+            padding: 4px 12px;
+            border-radius: 40px;
+            box-shadow: 0 2px 6px rgba(0,0,0,0.1);
+        }
+        .header p {
+            margin-top: 12px;
+            color: #475569;
+            font-size: 15px;
+        }
+        .category-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(140px, 1fr));
+            gap: 16px;
+            margin-bottom: 32px;
+        }
+        .cat-card {
+            background: white;
+            border-radius: 28px;
+            padding: 16px 8px;
+            text-align: center;
+            box-shadow: 0 8px 20px rgba(0,0,0,0.05);
+            cursor: pointer;
+            border: 1px solid #e2e8f0;
+            transition: 0.2s;
+        }
+        .cat-card i {
+            font-size: 32px;
+            background: #eef2ff;
+            padding: 12px;
+            border-radius: 60px;
+            color: #1e6f9f;
+            margin-bottom: 12px;
+        }
+        .cat-card span {
+            font-weight: 600;
+            font-size: 17px;
+            color: #0f3b5f;
+        }
+        .cat-card:hover {
+            transform: translateY(-4px);
+            box-shadow: 0 12px 24px rgba(0,0,0,0.1);
+        }
+        .section-title {
+            font-size: 22px;
+            font-weight: bold;
+            margin: 16px 0 12px 0;
+            color: #0c4a6e;
+            border-right: 5px solid #1e6f9f;
+            padding-right: 12px;
+        }
+        .items-list {
+            display: flex;
+            flex-direction: column;
+            gap: 16px;
+            margin-bottom: 30px;
+        }
+        .item-card {
+            background: white;
+            border-radius: 24px;
+            padding: 14px 18px;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.05);
+            border: 1px solid #e9ecef;
+        }
+        .item-card.featured {
+            border-right: 6px solid #f59e0b;
+            background: #fffbeb;
+        }
+        .item-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: baseline;
+            flex-wrap: wrap;
+            margin-bottom: 8px;
+        }
+        .item-name {
+            font-size: 18px;
+            font-weight: 800;
+            color: #0f172a;
+        }
+        .featured-badge {
+            background: #f59e0b;
+            color: white;
+            font-size: 11px;
+            padding: 4px 10px;
+            border-radius: 30px;
+            font-weight: bold;
+        }
+        .item-detail {
+            font-size: 14px;
+            color: #475569;
+            margin: 6px 0;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            flex-wrap: wrap;
+        }
+        .item-detail i {
+            width: 20px;
+            color: #1e6f9f;
+        }
+        .btn-group {
+            display: flex;
+            gap: 12px;
+            margin-top: 12px;
+        }
+        .btn-call, .btn-wa {
+            flex: 1;
+            text-align: center;
+            padding: 10px;
+            border-radius: 40px;
+            font-weight: bold;
+            text-decoration: none;
+            font-size: 14px;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 8px;
+        }
+        .btn-call {
+            background: #0f3b5f;
+            color: white;
+        }
+        .btn-wa {
+            background: #25D366;
+            color: white;
+        }
+        .back-home {
+            background: #e2e8f0;
+            border: none;
+            padding: 10px 20px;
+            border-radius: 40px;
+            font-weight: bold;
+            margin-top: 20px;
+            width: fit-content;
+            cursor: pointer;
+            margin-bottom: 20px;
+        }
+        footer {
+            text-align: center;
+            font-size: 12px;
+            color: #94a3b8;
+            margin-top: 30px;
+            padding-top: 20px;
+            border-top: 1px solid #cbd5e1;
+        }
+        .hidden {
+            display: none;
+        }
+    </style>
+</head>
+<body>
+<div class="app-container" id="appRoot">
+    <!-- الشاشة الرئيسية -->
+    <div id="homeScreen">
+        <div class="header">
+            <h1>دليل الحي الذكي 🇾🇪</h1>
+            <div class="yemen-flag">📍 خاص باليمن</div>
+            <p>اختر ما تحتاجه في منطقتك بسرعة</p>
+        </div>
+        <div class="category-grid">
+            <div class="cat-card" data-cat="services"><i class="fas fa-tools"></i><span>🔧 خدمات منزلية</span></div>
+            <div class="cat-card" data-cat="shops"><i class="fas fa-store"></i><span>🛒 محلات وبقالات</span></div>
+            <div class="cat-card" data-cat="restaurants"><i class="fas fa-utensils"></i><span>🍔 مطاعم</span></div>
+            <div class="cat-card" data-cat="transport"><i class="fas fa-car"></i><span>🚕 نقل وتوصيل</span></div>
+            <div class="cat-card" data-cat="pharmacies"><i class="fas fa-pills"></i><span>💊 صيدليات</span></div>
+        </div>
+        <div style="background: #eef2ff; padding: 14px; border-radius: 20px;">
+            <p style="font-size:14px;"><i class="fas fa-chart-line"></i> اشتراك شهري للمحلات | إعلان مميز | ترقية الظهور</p>
+            <p style="font-size:12px; margin-top:8px;"><i class="fas fa-phone-alt"></i> للترقية اتصل على 770393807</p>
+        </div>
+    </div>
+
+    <!-- الشاشة الديناميكية (عرض الخدمات) -->
+    <div id="dynamicScreen" class="hidden">
+        <button class="back-home" id="backHomeBtn"><i class="fas fa-arrow-right"></i> العودة للرئيسية</button>
+        <div id="dynamicContent"></div>
+    </div>
+</div>
+
+<script>
+    // الأرقام الخاصة بك (يمنية)
+    const NUM1 = "770393807";
+    const NUM2 = "775641473";
+    const COUNTRY_CODE = "967";  // رمز اليمن
+
+    // قاعدة البيانات: جميع الخدمات والمحلات والمطاعم...
+    const DATA = {
+        services: [
+            { name: "أحمد السباك - صنعاء", type: "سباك", location: "حي التحرير، شارع تعز", phone: NUM1, featured: true },
+            { name: "محمد الكهربائي - عدن", type: "كهربائي", location: "مدينة الشيخ عثمان، خلف المستشفى", phone: NUM2, featured: false },
+            { name: "يوسف النجار - تعز", type: "نجار", location: "شارع جمال، قرب ساحة الحرية", phone: NUM1, featured: false },
+            { name: "سامي الصيانة - الحديدة", type: "عامل صيانة", location: "حي七月، مقابل البقالة الكبرى", phone: NUM2, featured: false }
+        ],
+        shops: [
+            { name: "بقالة السعيد - كريتر", type: "بقالة", location: "عدن - كريتر، شارع المعلا", phone: NUM1, featured: true },
+            { name: "خضار وفواكه الوادي", type: "خضار", location: "صنعاء - حدة، سوق الخضار المركزي", phone: NUM2, featured: false },
+            { name: "تموينات الأمانة", type: "مواد غذائية", location: "صنعاء - الحصبة", phone: NUM1, featured: false },
+            { name: "أدوات منزلية الحدث", type: "أدوات منزلية", location: "تعز - شارع 26 سبتمبر", phone: NUM2, featured: false }
+        ],
+        restaurants: [
+            { name: "مندي اليمن", cuisine: "مندي - زربيان - مظبي", location: "صنعاء - شارع حدة", phone: NUM1, featured: true },
+            { name: "شاورما عدن الأصيلة", cuisine: "شاورما - فلافل", location: "عدن - المنصورة", phone: NUM2, featured: false },
+            { name: "بيت البيتزا الحديث", cuisine: "بيتزا - باستا", location: "المكلا - شارع البحر", phone: NUM1, featured: false }
+        ],
+        transport: [
+            { name: "سائق دراجة - سريع", type: "توصيل طلبات", location: "صنعاء - جميع الأحياء", phone: NUM2, featured: false },
+            { name: "سيارة أجرة (أبو زيد)", type: "سيارة أجرة", location: "تعز - موقف ساحة العروض", phone: NUM1, featured: true },
+            { name: "نقل عفش وأغراض", type: "توصيل أثاث", location: "الحديدة - الخدمة داخل المحافظة", phone: NUM2, featured: false }
+        ],
+        pharmacies: [
+            { name: "صيدلية اليمن الحديثة", location: "صنعاء - شارع الزراعة", phone: NUM1, emergency: "خدمة 24 ساعة", featured: true },
+            { name: "صيدلية الرازي", location: "عدن - خور مكسر", phone: NUM2, emergency: "توصيل مجاني بالواتساب", featured: false },
+            { name: "صيدلية الأمان", location: "تعز - شارع الجيش", phone: NUM1, emergency: "طوارئ ليلية", featured: false }
+        ]
+    };
+
+    // رسالة واتساب جاهزة
+    const WA_MESSAGE = encodeURIComponent("السلام عليكم، أحتاج خدمة من تطبيق دليل الحي اليمني الذكي");
+
+    // دالة لتنسيق رقم الهاتف مع رمز البلد
+    function formatPhoneForLink(phone) {
+        let clean = phone.replace(/\D/g, '');
+        if (!clean.startsWith(COUNTRY_CODE)) {
+            clean = COUNTRY_CODE + clean;
+        }
+        return clean;
+    }
+
+    // عرض القسم المختار
+    function showCategory(category) {
+        const dynamicScreen = document.getElementById('dynamicScreen');
+        const homeScreen = document.getElementById('homeScreen');
+        const dynamicContent = document.getElementById('dynamicContent');
+        
+        let title = "", items = [];
+        switch(category) {
+            case "services": title = "🔧 الخدمات المنزلية - اليمن"; items = DATA.services; break;
+            case "shops": title = "🛒 محلات وبقالات قريبة"; items = DATA.shops; break;
+            case "restaurants": title = "🍔 مطاعم الحي اليمني"; items = DATA.restaurants; break;
+            case "transport": title = "🚕 نقل وتوصيل - يمني"; items = DATA.transport; break;
+            case "pharmacies": title = "💊 صيدليات قريبة"; items = DATA.pharmacies; break;
+            default: return;
+        }
+        
+        // ترتيب بحيث يكون المميز في الأعلى
+        const sorted = [...items].sort((a,b) => (b.featured ? 1 : 0) - (a.featured ? 1 : 0));
+        let html = `<div class="section-title">${title}</div><div class="items-list">`;
+        
+        for(let item of sorted) {
+            let featuredClass = item.featured ? "featured" : "";
+            let featuredBadge = item.featured ? '<span class="featured-badge"><i class="fas fa-crown"></i> مميز (ترقية)</span>' : "";
+            let typeHtml = "";
+            if(category === "services") typeHtml = `<div class="item-detail"><i class="fas fa-wrench"></i> نوع الخدمة: ${item.type}</div>`;
+            else if(category === "shops") typeHtml = `<div class="item-detail"><i class="fas fa-tag"></i> النوع: ${item.type}</div>`;
+            else if(category === "restaurants") typeHtml = `<div class="item-detail"><i class="fas fa-egg"></i> المأكولات: ${item.cuisine}</div>`;
+            else if(category === "transport") typeHtml = `<div class="item-detail"><i class="fas fa-motorcycle"></i> النوع: ${item.type}</div>`;
+            else if(category === "pharmacies") typeHtml = `<div class="item-detail"><i class="fas fa-phone-alt"></i> طوارئ: ${item.emergency}</div>`;
+            
+            const phoneLink = formatPhoneForLink(item.phone);
+            html += `
+                <div class="item-card ${featuredClass}">
+                    <div class="item-header">
+                        <span class="item-name">${item.name}</span>
+                        ${featuredBadge}
+                    </div>
+                    ${typeHtml}
+                    <div class="item-detail"><i class="fas fa-map-marker-alt"></i> الموقع: ${item.location}</div>
+                    <div class="item-detail"><i class="fas fa-phone"></i> الهاتف: 0${item.phone} <span style="font-size:11px;">(يمن)</span></div>
+                    <div class="btn-group">
+                        <a href="tel:+${phoneLink}" class="btn-call"><i class="fas fa-phone-alt"></i> اتصال مباشر</a>
+                        <a href="https://wa.me/${phoneLink}?text=${WA_MESSAGE}" target="_blank" class="btn-wa"><i class="fab fa-whatsapp"></i> واتساب</a>
+                    </div>
+                </div>
+            `;
+        }
+        html += `</div><div style="background:#f1f5f9; padding:12px; border-radius:20px; margin-top:10px; font-size:13px;">
+                    📢 للترقية إلى “مميز” أو إضافة نشاطك التجاري (محل، مطعم، خدمة) تواصل عبر الواتساب على الرقم <strong>770393807</strong>
+                    <br><i class="fas fa-chart-simple"></i> أسعار الاشتراك الشهري: 5,000 ريال يمني فقط.
+                 </div>`;
+        dynamicContent.innerHTML = html;
+        homeScreen.classList.add('hidden');
+        dynamicScreen.classList.remove('hidden');
+    }
+
+    function goHome() {
+        document.getElementById('homeScreen').classList.remove('hidden');
+        document.getElementById('dynamicScreen').classList.add('hidden');
+    }
+
+    // ربط الأحداث
+    document.querySelectorAll('.cat-card').forEach(card => {
+        card.addEventListener('click', () => showCategory(card.getAttribute('data-cat')));
+    });
+    document.getElementById('backHomeBtn').addEventListener('click', goHome);
+</script>
+</body>
+</html>
