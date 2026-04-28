@@ -1,0 +1,772 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+    <title>مرشد القات الذكي - دليلك الزراعي المتكامل</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        :root {
+            --bg-primary: #f5f7fa;
+            --bg-secondary: #ffffff;
+            --text-primary: #1a2a3a;
+            --text-secondary: #666;
+            --border-color: #e0e0e0;
+            --card-shadow: 0 5px 20px rgba(0,0,0,0.08);
+            --success: #4caf50;
+            --warning: #ff9800;
+            --danger: #f44336;
+            --whatsapp: #25d366;
+        }
+
+        body.dark {
+            --bg-primary: #1a1a2e;
+            --bg-secondary: #16213e;
+            --text-primary: #ffffff;
+            --text-secondary: #cccccc;
+            --border-color: #333;
+            --card-shadow: 0 5px 20px rgba(0,0,0,0.3);
+        }
+
+        body {
+            font-family: 'Tajawal', 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: var(--bg-primary);
+            color: var(--text-primary);
+            line-height: 1.6;
+            transition: all 0.3s;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+
+        .header {
+            background: linear-gradient(135deg, #2d5a2c 0%, #1e3a1e 100%);
+            color: white;
+            padding: 20px 0;
+            text-align: center;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.1);
+        }
+
+        .logo {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 15px;
+            margin-bottom: 10px;
+        }
+
+        .logo-icon {
+            font-size: 50px;
+            animation: bounce 2s infinite;
+        }
+
+        @keyframes bounce {
+            0%, 100% { transform: translateY(0); }
+            50% { transform: translateY(-10px); }
+        }
+
+        .header h1 {
+            font-size: 1.8rem;
+            font-weight: 800;
+        }
+
+        .tagline {
+            font-size: 1rem;
+            opacity: 0.95;
+        }
+
+        .controls-bar {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin: 20px 0;
+            gap: 10px;
+            flex-wrap: wrap;
+        }
+
+        .icon-btn {
+            background: var(--bg-secondary);
+            border: 1px solid var(--border-color);
+            padding: 10px 15px;
+            border-radius: 10px;
+            cursor: pointer;
+            font-size: 1rem;
+            color: var(--text-primary);
+            transition: all 0.3s;
+        }
+
+        .icon-btn:hover {
+            transform: scale(1.05);
+        }
+
+        .tabs {
+            display: flex;
+            gap: 10px;
+            margin-bottom: 30px;
+            flex-wrap: wrap;
+        }
+
+        .tab-btn {
+            flex: 1;
+            padding: 12px;
+            background: var(--bg-secondary);
+            border: none;
+            border-radius: 10px;
+            cursor: pointer;
+            font-size: 1rem;
+            font-weight: 700;
+            color: var(--text-primary);
+            transition: all 0.3s;
+        }
+
+        .tab-btn.active {
+            background: linear-gradient(135deg, #4caf50, #2e7d32);
+            color: white;
+        }
+
+        .tab-content {
+            display: none;
+        }
+
+        .tab-content.active {
+            display: block;
+            animation: fadeIn 0.5s;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        .section-title {
+            font-size: 1.5rem;
+            margin: 20px 0;
+            color: var(--success);
+            border-right: 4px solid var(--success);
+            padding-right: 15px;
+        }
+
+        .card {
+            background: var(--bg-secondary);
+            border-radius: 15px;
+            padding: 25px;
+            box-shadow: var(--card-shadow);
+            transition: transform 0.3s;
+            margin-bottom: 20px;
+        }
+
+        .card:hover {
+            transform: translateY(-3px);
+        }
+
+        .symptom-select {
+            width: 100%;
+            padding: 15px;
+            font-size: 1rem;
+            font-family: inherit;
+            border: 2px solid var(--border-color);
+            border-radius: 10px;
+            background: var(--bg-secondary);
+            color: var(--text-primary);
+            margin-bottom: 15px;
+        }
+
+        .btn {
+            padding: 12px 30px;
+            font-size: 1rem;
+            font-weight: 700;
+            border: none;
+            border-radius: 10px;
+            cursor: pointer;
+            transition: all 0.3s;
+        }
+
+        .btn-primary {
+            background: linear-gradient(135deg, #4caf50, #2e7d32);
+            color: white;
+            width: 100%;
+        }
+
+        .btn-whatsapp {
+            background: linear-gradient(135deg, #25d366, #128c7e);
+            color: white;
+            width: 100%;
+        }
+
+        .products-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+            gap: 20px;
+        }
+
+        .product-item {
+            background: var(--bg-secondary);
+            border-radius: 15px;
+            overflow: hidden;
+            cursor: pointer;
+            transition: all 0.3s;
+        }
+
+        .product-item:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 30px rgba(0,0,0,0.2);
+        }
+
+        .product-image {
+            background: linear-gradient(135deg, #4caf50, #2e7d32);
+            height: 120px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 3rem;
+        }
+
+        .product-info {
+            padding: 15px;
+        }
+
+        .product-info h4 {
+            margin-bottom: 5px;
+        }
+
+        .product-price {
+            color: var(--warning);
+            font-weight: 700;
+            margin: 10px 0;
+        }
+
+        .product-supplier {
+            color: var(--success);
+            font-size: 0.8rem;
+            margin: 5px 0;
+        }
+
+        .rating {
+            color: #ffc107;
+            margin: 10px 0;
+        }
+
+        .diagnosis-text {
+            font-size: 1.2rem;
+            font-weight: 700;
+            color: var(--danger);
+            background: rgba(244, 67, 54, 0.1);
+            padding: 15px;
+            border-radius: 10px;
+            margin: 15px 0;
+        }
+
+        .solution-text {
+            background: rgba(76, 175, 80, 0.1);
+            padding: 15px;
+            border-radius: 10px;
+            line-height: 1.8;
+            margin: 15px 0;
+        }
+
+        .product-card {
+            background: var(--bg-primary);
+            border: 1px solid var(--border-color);
+            border-radius: 10px;
+            padding: 15px;
+            margin: 10px 0;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 10px;
+            cursor: pointer;
+            transition: all 0.3s;
+        }
+
+        .product-card:hover {
+            transform: translateX(-5px);
+            border-color: var(--success);
+        }
+
+        .notification {
+            position: fixed;
+            top: 20px;
+            left: 20px;
+            right: 20px;
+            max-width: 400px;
+            margin: 0 auto;
+            background: var(--success);
+            color: white;
+            padding: 15px;
+            border-radius: 10px;
+            z-index: 2000;
+            animation: slideDown 0.5s;
+            box-shadow: 0 5px 20px rgba(0,0,0,0.2);
+        }
+
+        @keyframes slideDown {
+            from {
+                transform: translateY(-100px);
+                opacity: 0;
+            }
+            to {
+                transform: translateY(0);
+                opacity: 1;
+            }
+        }
+
+        .footer {
+            background: var(--bg-secondary);
+            text-align: center;
+            padding: 30px 0;
+            margin-top: 60px;
+            border-top: 1px solid var(--border-color);
+        }
+
+        .supplier-info {
+            background: linear-gradient(135deg, #1e3a1e, #2d5a2c);
+            color: white;
+            padding: 20px;
+            border-radius: 15px;
+            margin-top: 20px;
+        }
+
+        .supplier-info h4 {
+            margin-bottom: 10px;
+        }
+
+        .supplier-phones {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 10px;
+            margin-top: 10px;
+        }
+
+        .phone-link {
+            background: var(--whatsapp);
+            color: white;
+            padding: 8px 15px;
+            border-radius: 10px;
+            text-decoration: none;
+            display: inline-block;
+        }
+
+        @media (max-width: 768px) {
+            .header h1 { font-size: 1.3rem; }
+            .section-title { font-size: 1.3rem; }
+            .card { padding: 15px; }
+        }
+    </style>
+</head>
+<body>
+    <header class="header">
+        <div class="container">
+            <div class="logo">
+                <span class="logo-icon">🌱</span>
+                <h1>مرشد القات الذكي</h1>
+            </div>
+            <p class="tagline">شخص مرضك | احصل على الحل | اطلب المنتج المناسب</p>
+        </div>
+    </header>
+
+    <main class="container">
+        <div class="controls-bar">
+            <button class="icon-btn" onclick="toggleTheme()">🌙 الوضع الليلي</button>
+            <button class="icon-btn" onclick="shareApp()">📤 مشاركة التطبيق</button>
+        </div>
+
+        <div class="tabs">
+            <button class="tab-btn active" onclick="switchTab('diagnosis')">🔍 تشخيص</button>
+            <button class="tab-btn" onclick="switchTab('shop')">🛒 المتجر</button>
+            <button class="tab-btn" onclick="switchTab('supplier')">📞 المورد</button>
+        </div>
+
+        <!-- تبويب التشخيص -->
+        <div id="diagnosisTab" class="tab-content active">
+            <div class="card">
+                <h3 class="section-title">🔍 اختر الأعراض</h3>
+                <select id="symptomSelect" class="symptom-select">
+                    <option value="">-- اختر العرض --</option>
+                </select>
+                <button id="diagnoseBtn" class="btn btn-primary">🔬 شخص الآن</button>
+            </div>
+
+            <div id="resultArea" style="display: none;">
+                <div class="card">
+                    <h3 class="section-title">📋 نتيجة التشخيص</h3>
+                    <div id="diagnosisResult"></div>
+                    <div id="solutionResult"></div>
+                    <div id="productResult"></div>
+                    <button id="orderBtn" class="btn btn-whatsapp">📦 اطلب الآن عبر واتساب</button>
+                </div>
+            </div>
+        </div>
+
+        <!-- تبويب المتجر -->
+        <div id="shopTab" class="tab-content">
+            <h3 class="section-title">🛒 جميع المنتجات</h3>
+            <div id="productsGrid" class="products-grid"></div>
+        </div>
+
+        <!-- تبويب المورد -->
+        <div id="supplierTab" class="tab-content">
+            <div class="supplier-info">
+                <h4>🌿 السالم للخدمات الزراعية</h4>
+                <p>Al-salam Agricultural services</p>
+                <p>📍 العنوان: معناة - شعب - جوار مصرف اليمن</p>
+                <h4>📞 أرقام التواصل:</h4>
+                <div class="supplier-phones">
+                    <a href="https://wa.me/967770679259" class="phone-link" target="_blank">📱 770679259</a>
+                    <a href="https://wa.me/967777782819" class="phone-link" target="_blank">📱 777782819</a>
+                    <a href="https://wa.me/967773327265" class="phone-link" target="_blank">📱 773327265</a>
+                    <a href="https://wa.me/967773424293" class="phone-link" target="_blank">📱 773424293</a>
+                    <a href="https://wa.me/967771209960" class="phone-link" target="_blank">📱 771209960</a>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <footer class="footer">
+        <div class="container">
+            <p>© 2025 مرشد القات الذكي | خدمة زراعية متكاملة للمزارعين اليمنيين</p>
+        </div>
+    </footer>
+
+    <script>
+        // ==================== قاعدة البيانات المحدثة ====================
+        const productsDatabase = [
+            { 
+                id: 1, 
+                name: "سوبر أكيد", 
+                type: "سماد عضوي", 
+                price: "يحدد لاحقاً", 
+                description: "مواد عضوية 60% - أحماض أمينية 25% - طحالب بحرية 10% | يزيد الإنتاج ويحسن التخم",
+                image: "🌱",
+                rating: 4.5,
+                supplier: "السالم للخدمات الزراعية",
+                phone: "770679259",
+                relatedDiseases: ["ضعف النمو", "ضعف الإنتاج", "تأخر التخم"]
+            },
+            { 
+                id: 2, 
+                name: "ALMOSANIF", 
+                type: "سماد فوسفاتي", 
+                price: "يحدد لاحقاً", 
+                description: "MONOAMMONIUM PHOSPHATE 12-61-0 - لتقوية الجذور وتحسين النمو",
+                image: "💛",
+                rating: 4.3,
+                supplier: "السالم للخدمات الزراعية",
+                phone: "777782819",
+                relatedDiseases: ["ضعف الجذور", "تأخر النمو", "ضعف التزهير"]
+            },
+            { 
+                id: 3, 
+                name: "ANFAZYME", 
+                type: "سماد حيوي", 
+                price: "يحدد لاحقاً", 
+                description: "يزيد المحصول ويحسن نوعية القات | 22.5% عناصر فعالة",
+                image: "🧬",
+                rating: 4.6,
+                supplier: "السالم للخدمات الزراعية",
+                phone: "773327265",
+                relatedDiseases: ["ضعف الإنتاج", "ضعف الجودة", "تأخر النمو"]
+            },
+            { 
+                id: 4, 
+                name: "سلفونال", 
+                type: "مبيد فطري", 
+                price: "يحدد لاحقاً", 
+                description: "مبيد فطري واسع المجال - يعالج التبقع والبياض الدقيقي",
+                image: "⚪",
+                rating: 4.4,
+                supplier: "السالم للخدمات الزراعية",
+                phone: "773424293",
+                relatedDiseases: ["بقع سوداء", "بقع بنية", "طبقة بيضاء", "ذبول", "أمراض فطرية"]
+            },
+            { 
+                id: 5, 
+                name: "ANFACAL", 
+                type: "سماد متكامل", 
+                price: "يحدد لاحقاً", 
+                description: "تركيبة كاملة من العناصر الكبرى والصغرى 26-15",
+                image: "🧪",
+                rating: 4.2,
+                supplier: "السالم للخدمات الزراعية",
+                phone: "771209960",
+                relatedDiseases: ["نقص عام", "ضعف النمو", "اصفرار عام"]
+            },
+            { 
+                id: 6, 
+                name: "ANFIRON Super", 
+                type: "سماد حديدي", 
+                price: "يحدد لاحقاً", 
+                description: "حديد مخلب 6% Fe EDDHA - لعلاج اصفرار الأوراق الناتج عن نقص الحديد",
+                image: "🔴",
+                rating: 4.7,
+                supplier: "السالم للخدمات الزراعية",
+                phone: "770679259",
+                relatedDiseases: ["اصفرار الأوراق", "اصفرار بين العروق", "شحوب الأوراق"]
+            },
+            { 
+                id: 7, 
+                name: "HI POTASH 50%", 
+                type: "سماد بوتاسيوم", 
+                price: "يحدد لاحقاً", 
+                description: "بوتاسيوم سائل 50% - يقوي الفروع ويحسن اللون ويزيد المقاومة",
+                image: "⚡",
+                rating: 4.8,
+                supplier: "السالم للخدمات الزراعية",
+                phone: "777782819",
+                relatedDiseases: ["احتراق الأطراف", "تجعيد الأوراق", "ضعف الفروع", "ضعف اللون"]
+            },
+            { 
+                id: 8, 
+                name: "Super Feed 10-8-6", 
+                type: "سماد متكامل", 
+                price: "يحدد لاحقاً", 
+                description: "NPK 10-8-6 - يحسن لون القات للأحمر ويزيد الجودة",
+                image: "🍃",
+                rating: 4.5,
+                supplier: "السالم للخدمات الزراعية",
+                phone: "773327265",
+                relatedDiseases: ["ضعف اللون", "ضعف الإنتاج", "نقص غذائي"]
+            },
+            { 
+                id: 9, 
+                name: "JIDIACTIN 1.8% EC", 
+                type: "مبيد حشري", 
+                price: "يحدد لاحقاً", 
+                description: "مبيد حشري جهازي 1.8% - لمكافحة المن والحشرات الثاقبة الماصة",
+                image: "🐛",
+                rating: 4.3,
+                supplier: "السالم للخدمات الزراعية",
+                phone: "773424293",
+                relatedDiseases: ["حشرات صغيرة", "لزوجة", "نمل", "تشوه الأوراق"]
+            },
+            { 
+                id: 10, 
+                name: "SamStrene Right", 
+                type: "سماد حديدي", 
+                price: "يحدد لاحقاً", 
+                description: "حديد مخلب 6% - لعلاج اصفرار الأوراق الناتج عن نقص الحديد",
+                image: "🔴",
+                rating: 4.6,
+                supplier: "السالم للخدمات الزراعية",
+                phone: "771209960",
+                relatedDiseases: ["اصفرار الأوراق", "اصفرار بين العروق"]
+            }
+        ];
+
+        const diseasesDatabase = [
+            { 
+                id: 1, 
+                name: "اصفرار الأوراق (نقص حديد)", 
+                symptoms: ["اصفرار الأوراق", "اصفرار بين العروق", "شحوب", "أوراق صفراء"],
+                solution: "• استخدام سماد حديد مخلب (ANFIRON أو SamStrene)\n• رش ورقياً بمعدل 1غم/لتر\n• تحسين تهوية التربة\n• خفض درجة حموضة التربة",
+                products: [6, 10]
+            },
+            { 
+                id: 2, 
+                name: "ضعف النمو والإنتاج", 
+                symptoms: ["نمو ضعيف", "إنتاج قليل", "تأخر في النمو", "أوراق صغيرة"],
+                solution: "• استخدام سماد عضوي متكامل (سوبر أكيد)\n• إضافة سماد حيوي (ANFAZYME)\n• التسميد الفوسفاتي (ALMOSANIF)\n• الري المنتظم",
+                products: [1, 2, 3]
+            },
+            { 
+                id: 3, 
+                name: "الأمراض الفطرية", 
+                symptoms: ["بقع سوداء", "بقع بنية", "طبقة بيضاء", "ذبول", "تساقط أوراق"],
+                solution: "• رش مبيد فطري (سلفونال)\n• إزالة الأوراق المصابة\n• تهوية المزرعة\n• تقليل الرطوبة",
+                products: [4]
+            },
+            { 
+                id: 4, 
+                name: "حشرة المن", 
+                symptoms: ["حشرات صغيرة", "لزوجة على الأوراق", "تشوه الأوراق", "نمل على النبات"],
+                solution: "• رش مبيد JIDIACTIN 1.8%\n• استخدام صابون زراعي\n• إزالة الأجزاء المصابة",
+                products: [9]
+            },
+            { 
+                id: 5, 
+                name: "احتراق أطراف الأوراق (نقص بوتاسيوم)", 
+                symptoms: ["احتراق أطراف", "تجعيد الأوراق", "بقع بنية", "ضعف الفروع"],
+                solution: "• إضافة سماد بوتاسيوم سائل HI POTASH 50%\n• رش ورقياً\n• تحسين الري",
+                products: [7]
+            },
+            { 
+                id: 6, 
+                name: "ضعف لون الأوراق", 
+                symptoms: ["لون باهت", "أوراق غير حمراء", "قلة الجودة", "شحوب"],
+                solution: "• استخدام Super Feed 10-8-6\n• التسميد المتوازن\n• التعرض الكافي للشمس",
+                products: [8]
+            },
+            { 
+                id: 7, 
+                name: "نقص عام في العناصر الغذائية", 
+                symptoms: ["ضعف عام", "نمو متوقف", "أوراق صفراء", "تساقط"],
+                solution: "• استخدام سماد ANFACAL المتكامل\n• تحسين التربة\n• إضافة سماد عضوي",
+                products: [5]
+            }
+        ];
+
+        // ==================== المتغيرات ====================
+        let currentTheme = localStorage.getItem('theme') || 'light';
+
+        // ==================== الإشعارات ====================
+        function showNotification(message, type = 'success') {
+            const notif = document.createElement('div');
+            notif.className = 'notification';
+            notif.style.background = type === 'success' ? '#4caf50' : '#f44336';
+            notif.innerHTML = message;
+            document.body.appendChild(notif);
+            setTimeout(() => notif.remove(), 3000);
+        }
+
+        // ==================== الوضع الليلي ====================
+        function toggleTheme() {
+            document.body.classList.toggle('dark');
+            const isDark = document.body.classList.contains('dark');
+            localStorage.setItem('theme', isDark ? 'dark' : 'light');
+            showNotification(isDark ? '✅ تم تفعيل الوضع الليلي' : '✅ تم تفعيل الوضع العادي');
+        }
+
+        // ==================== المشاركة ====================
+        function shareApp() {
+            if (navigator.share) {
+                navigator.share({
+                    title: 'مرشد القات الذكي',
+                    text: 'تطبيق يساعدك في تشخيص أمراض القات وشراء المنتجات المناسبة',
+                    url: window.location.href
+                });
+            } else {
+                navigator.clipboard.writeText(window.location.href);
+                showNotification('📋 تم نسخ رابط التطبيق');
+            }
+        }
+
+        // ==================== الطلب عبر واتساب ====================
+        function orderViaWhatsapp(products, supplierPhone) {
+            const productsList = products.map(p => `- ${p.name} (${p.price || 'سعر يحدد لاحقاً'})`).join('\n');
+            const message = `مرحباً، أريد طلب المنتجات التالية:\n${productsList}\n\nالمرسل عبر تطبيق مرشد القات الذكي`;
+            const whatsappUrl = `https://wa.me/967${supplierPhone}?text=${encodeURIComponent(message)}`;
+            window.open(whatsappUrl, '_blank');
+            showNotification(`📦 جاري التحويل إلى واتساب المورد`);
+        }
+
+        function orderSpecificProduct(product) {
+            const message = `مرحباً، أريد طلب المنتج: ${product.name} (${product.price || 'سعر يحدد لاحقاً'})\n\nالمرسل عبر تطبيق مرشد القات الذكي`;
+            const whatsappUrl = `https://wa.me/967${product.phone}?text=${encodeURIComponent(message)}`;
+            window.open(whatsappUrl, '_blank');
+            showNotification(`📦 جاري التحويل إلى واتساب ${product.supplier}`);
+        }
+
+        // ==================== تحميل الأعراض ====================
+        function loadSymptoms() {
+            const symptomSelect = document.getElementById('symptomSelect');
+            const allSymptoms = [...new Set(diseasesDatabase.flatMap(d => d.symptoms))];
+            allSymptoms.forEach(symptom => {
+                const option = document.createElement('option');
+                option.value = symptom;
+                option.textContent = symptom;
+                symptomSelect.appendChild(option);
+            });
+        }
+
+        // ==================== تشخيص المرض ====================
+        function diagnose(symptom) {
+            return diseasesDatabase.find(d => d.symptoms.includes(symptom));
+        }
+
+        function displayResult(diagnosis) {
+            if (!diagnosis) {
+                showNotification('❌ لم نتمكن من تشخيص المرض', 'error');
+                return;
+            }
+            
+            const resultArea = document.getElementById('resultArea');
+            const diagnosisDiv = document.getElementById('diagnosisResult');
+            const solutionDiv = document.getElementById('solutionResult');
+            const productDiv = document.getElementById('productResult');
+            
+            const products = diagnosis.products.map(pid => productsDatabase.find(p => p.id === pid));
+            
+            diagnosisDiv.innerHTML = `<div class="diagnosis-text">🦠 المرض: ${diagnosis.name}</div>`;
+            solutionDiv.innerHTML = `<div class="solution-text">${diagnosis.solution.replace(/\n/g, '<br>')}</div>`;
+            
+            let productsHtml = '<div style="margin-top: 15px;">';
+            products.forEach(product => {
+                productsHtml += `
+                    <div class="product-card" onclick="orderSpecificProduct(${JSON.stringify(product).replace(/"/g, '&quot;')})">
+                        <div>
+                            <div class="product-name">${product.image} ${product.name}</div>
+                            <div class="product-supplier">🏪 ${product.supplier}</div>
+                            <div class="rating">${'⭐'.repeat(Math.floor(product.rating))} ${product.rating}</div>
+                        </div>
+                        <div class="product-price">${product.price || 'سعر يحدد لاحقاً'}</div>
+                    </div>
+                `;
+            });
+            productsHtml += '</div>';
+            productDiv.innerHTML = productsHtml;
+            
+            window.currentOrder = { products, phone: products[0]?.phone || "770679259" };
+            resultArea.style.display = 'block';
+            resultArea.scrollIntoView({ behavior: 'smooth' });
+        }
+
+        // ==================== عرض المنتجات ====================
+        function displayAllProducts() {
+            const productsGrid = document.getElementById('productsGrid');
+            productsGrid.innerHTML = productsDatabase.map(product => `
+                <div class="product-item" onclick='orderSpecificProduct(${JSON.stringify(product)})'>
+                    <div class="product-image">${product.image}</div>
+                    <div class="product-info">
+                        <h4>${product.name}</h4>
+                        <p>${product.type}</p>
+                        <div class="product-supplier">🏪 ${product.supplier}</div>
+                        <div class="rating">${'⭐'.repeat(Math.floor(product.rating))}</div>
+                        <div class="product-price">${product.price || 'سعر يحدد لاحقاً'}</div>
+                        <div class="btn btn-whatsapp" style="margin-top: 10px;">📦 اطلب الآن</div>
+                    </div>
+                </div>
+            `).join('');
+        }
+
+        // ==================== التبويبات ====================
+        function switchTab(tab) {
+            document.querySelectorAll('.tab-content').forEach(t => t.classList.remove('active'));
+            document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
+            
+            document.getElementById(`${tab}Tab`).classList.add('active');
+            event.target.classList.add('active');
+        }
+
+        // ==================== التهيئة ====================
+        document.addEventListener('DOMContentLoaded', () => {
+            if (localStorage.getItem('theme') === 'dark') document.body.classList.add('dark');
+            loadSymptoms();
+            displayAllProducts();
+            
+            document.getElementById('diagnoseBtn').addEventListener('click', () => {
+                const symptom = document.getElementById('symptomSelect').value;
+                if (!symptom) {
+                    showNotification('❌ الرجاء اختيار عرض', 'error');
+                    return;
+                }
+                const disease = diagnose(symptom);
+                displayResult(disease);
+            });
+            
+            document.getElementById('orderBtn')?.addEventListener('click', () => {
+                if (window.currentOrder) {
+                    orderViaWhatsapp(window.currentOrder.products, window.currentOrder.phone);
+                }
+            });
+        });
+    </script>
+</body>
+</html>
